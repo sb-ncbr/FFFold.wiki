@@ -4,7 +4,7 @@
 
 # Main Page
 
-The main page allows uploading the chosen structure from AlphaFold DB and set the pH at which the optimized structure is to be processed.. The structure must be defined by its UniProt [UniProt2019] accession number (so-called UniProt ID or UniProt code):
+The main page allows uploading the chosen structure from AlphaFold DB and set the pH at which the optimized structure is to be protonated. The structure must be defined by its UniProt [UniProt2019] accession number (so-called UniProt ID or UniProt code):
 
 ![image](https://github.com/sb-ncbr/FFFold/assets/22612824/16e4a2dd-0e9a-464b-b936-273a53bb2278)
 
@@ -21,6 +21,9 @@ This page informs a user about the optimization job status. In addition to the o
 ![image](https://github.com/sb-ncbr/FFFold/assets/22612824/7d6be2a7-1959-4120-812a-4168cba6b8f1)
 
 When the optimization is complete, the user is redirected to the Optimization results page. The address for the Optimization status page and Optimization results page is identical so that the user can turn off the page and get back to the results. Optimization status page and Optimization results page are in the form https://fffold.biodata.ceitec.cz/results?ID={UniProt_number}_{pH} (e.g., [https://fffold.biodata.ceitec.cz/results?ID=L8BU87_7.2](https://fffold.biodata.ceitec.cz/results?ID=L8BU87_7.2))  
+
+## Optimization details
+First the structure is downloaded from the AlphaFold DB in PDB format. Then the structure is protonated by PROPKA3 [Olsson2011] at the default pH or user-defined pH. PROPKA3 is run with default settings. Subsequently, the structure is optimized by physics-based generic partially polarizable force-fields GFN-FF [Spicher2020] implemented in the xtb software [Bannwarth2021]. Solvent is included during optimization via the ALPB model [Ehlert2021]. The calculation is accelerated by the [PPROpt method](https://github.com/sb-ncbr/ppropt), which is a faster variant of optimization with limited alpha carbons. During the PPROpt method, the structure is not optimized all at once, but is divided into subparts, where each subpart is optimized separately [Schindler2022]. To provide the user with the optimized structure also in mmCIF format, the structure in mmCIF format is downloaded from the AlphaFold DB and the new atom coordinates are written into it after optimization.
 
 # Optimization results page
 
@@ -74,9 +77,12 @@ If you encounter an error or have an idea for an improvement, please send a repo
 Thank you!
 
 # References
-* [Ionescu2015] Ionescu, C. M., Sehnal, D., Falginella, F. L., Pant, P., Pravda, L., Bouchal, T., ..., Koča, J. (2015). AtomicChargeCalculator: interactive web-based calculation of atomic charges in large biomolecular complexes and drug-like molecules. **Journal of cheminformatics**, 7(1), 1-13.
 * [Jumper2021] Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., ..., Hassabis, D. (2021). Highly accurate protein structure prediction with AlphaFold. **Nature**, 596(7873), 583-589.
+* [Varadi2022] Varadi, M., Anyango, S., Deshpande, M., Nair, S., Natassia, C., Yordanova, G., ..., Velankar, S. (2022). AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models. **Nucleic acids research**, 50(D1), D439-D444.
+* [UniProt2019] UniProt Consortium. (2019). UniProt: a worldwide hub of protein knowledge. **Nucleic acids research**, 47(D1), D506-D515.
 * [Olsson2011] Olsson, M. H., Søndergaard, C. R., Rostkowski, M., Jensen, J. H. (2011). PROPKA3: consistent treatment of internal and surface residues in empirical pKa predictions. **Journal of chemical theory and computation**, 7(2), 525-537.
 * [Sehnal2021] Sehnal, D., Bittrich, S., Deshpande, M., Svobodová, R., Berka, K., Bazgier, V., ... & Rose, A. S. (2021). Mol* Viewer: modern web app for 3D visualization and analysis of large biomolecular structures. **Nucleic Acids Research**, 49(W1), W431-W437.
-* [UniProt2019] UniProt Consortium. (2019). UniProt: a worldwide hub of protein knowledge. **Nucleic acids research**, 47(D1), D506-D515.
-* [Varadi2022] Varadi, M., Anyango, S., Deshpande, M., Nair, S., Natassia, C., Yordanova, G., ..., Velankar, S. (2022). AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space with high-accuracy models. **Nucleic acids research**, 50(D1), D439-D444.
+* [Spicher2020] Spicher, S., & Grimme, S. (2020). Robust atomistic modeling of materials, organometallic, and biochemical systems. **Angewandte Chemie International Edition**, 59(36), 15665-15673.
+* [Bannwarth2021] Bannwarth, C., Caldeweyher, E., Ehlert, S., Hansen, A., Pracht, P., Seibert, J., ... & Grimme, S. (2021). Extended tight‐binding quantum chemistry methods. **Wiley Interdisciplinary Reviews: Computational Molecular Science**, 11(2), e1493.
+* [Ehlert2021] Ehlert, S., Stahn, M., Spicher, S., & Grimme, S. (2021). Robust and efficient implicit solvation model for fast semiempirical methods. **Journal of Chemical Theory and Computation**, 17(7), 4250-4261.
+* [Schindler2023] Schindler, O., Berka, K., Cantara, A., Křenek, A., Tichý, D., Raček, T., & Svobodová, R. (2023). αCharges: partial atomic charges for AlphaFold structures in high quality. **Nucleic Acids Research**, gkad349.
