@@ -67,9 +67,9 @@ In case of non-convergence of the optimization of residuum, the default xtb opti
 
 | OS      | Version    | Chrome | Firefox | Edge | Safari |
 |---------|------------|--------|---------|------|--------|
-| Linux   | Fedora 37  | 110    | 109     | 110  | n/a    |
-| Windows | Windows 10 | 110    | 109     | 110  | n/a    |
-| MacOS   |Big Sur 11.6| n/a    | n/a     | n/a  | 15.0   |
+| Linux   |Ubuntu 23.10| 120    |         |      | n/a    |
+| Windows | Windows 10 | 110    |         |      | n/a    |
+| MacOS   |Big Sur 11.6| 120    | n/a     | n/a  | 15.0   |
 
 # Bug reporting
 
