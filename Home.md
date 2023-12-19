@@ -69,7 +69,7 @@ In case of non-convergence of the optimization of residuum, the default xtb opti
 |---------|------------|--------|---------|------|--------|
 | Linux   |Ubuntu 23.10| 120    |   121   |  120 | n/a    |
 | Windows | Windows 10 | 119    |   121   |  119 | n/a    |
-| MacOS   |Ventura 13.5| 120    | n/a     | n/a  | 15.0   |
+| MacOS   |Ventura 13.5| 120    | n/a     | n/a  | 17.2   |
 
 # Bug reporting
 
