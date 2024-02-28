@@ -58,6 +58,7 @@ The ”Download optimized structure” button allows the user to download a ZIP 
 In case of non-convergence of the optimization of residuum, the default xtb optimizer engine is replaced by the Approximate Normal Coordinate Rational Function optimizer and the substructure is optimized a second time. If the second optimization does not converge either, the residuum is left. The user can find out whether a residue is optimized by the background color of the one-letter shortcut in the residue list in the Mol* visualizer interface.
 
 ![image](https://github.com/sb-ncbr/FFFold/assets/22612824/7a627629-0ce4-4244-baae-6f1a7150131e)
+![image](https://github.com/sb-ncbr/FFFold/assets/22612824/7ef69c08-c03f-4bb1-805a-3bd477c559f9)
 
 
 
