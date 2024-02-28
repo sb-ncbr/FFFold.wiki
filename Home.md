@@ -41,7 +41,7 @@ This information consists of the UniProt structure code and pH. An example of th
 
 In addition to colouring according to the structure, the structure can also be coloured according to AlphaFold model confidence (according to [pLDDT score](https://alphafold.ebi.ac.uk/faq#faq-5)).
 
-For an efficient visualization of the individual residues and a quick check of the convergence of their optimization (see Limitations) there is a list of one-letter shortcuts for each residue that can be clicked to zoom in on.
+For an efficient visualization of the individual residues and a quick check of the convergence of their optimization (see Limitations) there is a list of one-letter shortcuts for each residue that can be clicked to zoom in on. Residues whose RMSD between optimized and non-optimized variants is greater than 1 are colored dark blue. Other converged residues are colored light blue and non-converged residues are colored orange.
 
 ## Results download
 
@@ -55,9 +55,8 @@ The ”Download optimized structure” button allows the user to download a ZIP 
 
 # Limitations
 
-In case of non-convergence of the optimization of residuum, the default xtb optimizer engine is replaced by the Approximate Normal Coordinate Rational Function optimizer and the substructure is optimized a second time. If the second optimization does not converge either, the residuum is left. The user can find out whether a residue is optimized by the background color of the one-letter shortcut in the residue list in the Mol* visualizer interface.
+Exceptionally, the optimization may fail to convert. In case of non-convergence of the optimization of residuum, the default xtb optimizer engine is replaced by the Approximate Normal Coordinate Rational Function optimizer and the substructure is optimized a second time. If the second optimization does not converge either, the residuum is left. The user can find out whether a residue is optimized by the background color of the one-letter shortcut in the residue list in the Mol* visualizer interface.
 
-![image](https://github.com/sb-ncbr/FFFold/assets/22612824/7a627629-0ce4-4244-baae-6f1a7150131e)
 ![image](https://github.com/sb-ncbr/FFFold/assets/22612824/7ef69c08-c03f-4bb1-805a-3bd477c559f9)
 
 
