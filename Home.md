@@ -39,7 +39,7 @@ This information consists of the UniProt structure code and pH. An example of th
 
 ![image](https://github.com/sb-ncbr/FFFold/assets/22612824/4daea090-ea7b-43a3-a274-1d120059df05)
 
-In addition to colouring according to the structure, the structure can also be coloured according to AlphaFold model confidence (according to [pLDDT score](https://alphafold.ebi.ac.uk/faq#faq-5)).
+In addition to colouring according to the structure, the structure can also be coloured according to AlphaFold model confidence (according to [pLDDT score](https://alphafold.ebi.ac.uk/faq#faq-12)).
 
 For an efficient visualization of the individual residues and a quick check of the convergence of their optimisation (see Limitations) there is a list of one-letter shortcuts for each residue that can be clicked to zoom in on. Residues whose RMSD between optimised and non-optimised variants is greater than 1 are colored dark blue. Other converged residues are colored light blue and non-converged residues are colored orange.
 
