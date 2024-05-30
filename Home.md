@@ -16,14 +16,14 @@ The Main page also offers three use cases of how the quality of structures is im
 
 # Optimisation status page
 
-This page informs a user about the optimisation job status. In addition to the optimisation identifiers (UniProt number and pH), the page shows the job status (queued or running) and the expected maximum job completion time.
+This page informs a user about the optimisation job status. In addition to the optimisation identifiers (UniProt number and pH), the page shows the job status (queued or running).
 
 ![image](https://github.com/sb-ncbr/FFFold/assets/22612824/7d6be2a7-1959-4120-812a-4168cba6b8f1)
 
 When the optimisation is complete, the user is redirected to the Optimisation results page. The address for the Optimisation status page and Optimisation results page is identical so that the user can turn off the page and get back to the results. The optimisation status page and Optimisation results page are in the form fffold.biodata.ceitec.cz/results?ID={UniProt_number}_{pH} (e.g., [https://fffold.biodata.ceitec.cz/results?ID=L8BU87_7.2](https://fffold.biodata.ceitec.cz/results?ID=L8BU87_7.2))  
 
 ## Optimisation details
-First, the structure is downloaded from the AlphaFold DB in PDB format. Then the structure is protonated by PROPKA3 [Olsson2011] at the default pH or user-defined pH. PROPKA3 is run with default settings. Subsequently, the structure is optimised by physics-based generic partially polarizable force field GFN-FF [Spicher2020] implemented in the xtb software [Bannwarth2021]. Solvent is included during optimisation via the ALPB model [Ehlert2021]. The calculation is accelerated by a divide-and-conquer approach which results are comparable to the optimisation of whole protein structure with constrained α-carbons. During the optimisation, the structure is not optimised all at once, but is divided into subparts, where each subpart is optimised separately [Schindler2022]. To provide the user with the optimised structure also in mmCIF format, the structure in mmCIF format is downloaded from the AlphaFold DB and the new atom coordinates are written into it after optimisation.
+First, the structure is downloaded from the AlphaFold DB in PDB format. Then the structure is protonated by PROPKA3 [Olsson2011] at the default pH or user-defined pH. PROPKA3 is run with default settings. Subsequently, the structure is optimised by physics-based generic partially polarizable force field GFN-FF [Spicher2020] implemented in the xtb software [Bannwarth2021]. Solvent is included during optimisation via the ALPB model [Ehlert2021]. The calculation is accelerated by a divide-and-conquer approach which results are comparable to the optimisation of whole protein structure with constrained α-carbons. During the optimisation, the structure is not optimised all at once but is divided into subparts, where each subpart is optimised separately [Schindler2022]. To provide the user with the optimised structure also in mmCIF format, the structure in mmCIF format is downloaded from the AlphaFold DB and the new atom coordinates are written into it after optimisation. The optimization time is usually a maximum of 10 minutes.
 
 # Optimisation results page
 
